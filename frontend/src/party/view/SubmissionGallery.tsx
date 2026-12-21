@@ -6,7 +6,7 @@ import { Gallery, Item } from 'react-photoswipe-gallery';
 import { PartySubmissionResponse } from '../../api/api-models';
 import { getImageUrl, getThumbnailUrl } from '../../api/api';
 import PartyPosition from './rewards/PartyPosition';
-import { avgRatingTwoDecimals, totalRating } from './util';
+import { avgRatingTwoDecimals, getRanking, totalRating } from './util';
 import PhotoSwipe from 'photoswipe';
 
 interface ImageDimensions {
@@ -56,35 +56,46 @@ function SubmissionGallery({ submissions }: { submissions: PartySubmissionRespon
         {submissions.map((submission, i) => {
           const currentDimensions = dimensions.get(submission.id);
           return (
-              <div id={"vp-gallery-submission-" + i} className="flex items-center justify-items-center space-x-4 space-y-4" key={submission.id}>
-                <PartyPosition position={i} />
-                <Item
-                    original={getImageUrl(submission.imageId)}
-                    thumbnail={getThumbnailUrl(submission.imageId)}
-                    width={currentDimensions?.width}
-                    height={currentDimensions?.height}
-                    caption={submission.name}>
-                  {({ ref, open }) => (
-                      <img
-                          style={{ cursor: 'pointer', maxHeight: '240px' }}
-                          className="w-96 rounded object-contain"
-                          ref={ref}
-                          onClick={open}
-                          src={getThumbnailUrl(submission.imageId)} />
-                  )}
-                </Item>
-                <div className="flex flex-col justify-between h-full">
-                  <div>
-                    <b>{submission.name}</b> {submission.description}
-                  </div>
-                  <div className="text-2xl">Ø {avgRatingTwoDecimals(submission.votes)}</div>
-                  <div className="flex items-center space-x-1">
-                    <div>{totalRating(submission.votes)}</div>
-                    <FaStar size={20} />
-                  </div>
-                  <div>{submission.votes.length} vote(s)</div>
+            <div
+              id={'vp-gallery-submission-' + i}
+              className="flex items-center justify-items-center space-x-4 space-y-4"
+              key={submission.id}
+            >
+              <PartyPosition
+                position={getRanking(
+                  submissions.map((sub) => totalRating(sub.votes)),
+                  totalRating(submission.votes),
+                )}
+              />
+              <Item
+                original={getImageUrl(submission.imageId)}
+                thumbnail={getThumbnailUrl(submission.imageId)}
+                width={currentDimensions?.width}
+                height={currentDimensions?.height}
+                caption={submission.name}
+              >
+                {({ ref, open }) => (
+                  <img
+                    style={{ cursor: 'pointer', maxHeight: '240px' }}
+                    className="w-96 rounded object-contain"
+                    ref={ref}
+                    onClick={open}
+                    src={getThumbnailUrl(submission.imageId)}
+                  />
+                )}
+              </Item>
+              <div className="flex flex-col justify-between h-full">
+                <div>
+                  <b>{submission.name}</b> {submission.description}
                 </div>
+                <div className="text-2xl">Ø {avgRatingTwoDecimals(submission.votes)}</div>
+                <div className="flex items-center space-x-1">
+                  <div>{totalRating(submission.votes)}</div>
+                  <FaStar size={20} />
+                </div>
+                <div>{submission.votes.length} vote(s)</div>
               </div>
+            </div>
           );
         })}
       </Gallery>
