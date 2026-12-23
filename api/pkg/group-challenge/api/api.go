@@ -42,6 +42,7 @@ func configureAPIRouter(router *gin.Engine, con *pg.DB) {
 			party.DELETE("/:id", deletePartyHandler)
 			party.POST("/:id/reopen", reopenPartyHandler)
 			party.POST("/:id/assignModerator", assignModeratorHandler)
+			party.GET("/mottos", mottosHandler)
 
 			submissions := party.Group("/:id/submissions")
 			{

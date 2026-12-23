@@ -14,6 +14,7 @@ export const CHANGES: Change[] = [
     changes: [
       { description: 'Submissions with the same average rating now get the same ranking', type: 'feature' },
       { description: 'The selected file of an unsubmitted submission can now be changed', type: 'feature' },
+      { description: 'Added the "Motto history", a view to display and search in all previous party names', type: 'feature' },
     ],
   },
   {

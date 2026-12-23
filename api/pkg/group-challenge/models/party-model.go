@@ -155,6 +155,20 @@ func GetAllParties(parties *[]*Party, page int, limit int, con *pg.DB) error {
 	return nil
 }
 
+// GetAllPartyMottos returns all party names and end dates
+func GetAllPartyMottos(parties *[]*Party, con *pg.DB) error {
+	err := con.Model(parties).
+		Column("name", "end_date", "id").
+		Order("end_date desc").
+		Select()
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (party *Party) loadPartySubmissions(con *pg.DB) error {
 	submissions := []*PartySubmission{}
 	err := con.Model(&submissions).Column("psubm.*").Join("INNER JOIN parties_submissions psr on psr.submission_id = psubm.id").Where("psr.party_id = ?", party.ID).Select()
