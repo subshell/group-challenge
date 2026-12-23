@@ -3,7 +3,7 @@ import { getImageUrl } from '../../api/api';
 import { PartyResponse, PartyStatusResponse } from '../../api/api-models';
 import ReactionBubbles from './ReactionBubbles';
 import PartyPosition from './rewards/PartyPosition';
-import { totalRating, avgRatingTwoDecimals, getSubmissionVotes } from './util';
+import { avgRatingTwoDecimals, getRanking, getSubmissionVotes, totalRating } from './util';
 
 function ViewPartyReveal({ party, partyStatus }: { party: PartyResponse; partyStatus: PartyStatusResponse }) {
   if (!partyStatus.current) {
@@ -16,7 +16,12 @@ function ViewPartyReveal({ party, partyStatus }: { party: PartyResponse; partySt
   return (
     <div id="vp-reveal">
       <div className="relative">
-        <a id="vp-reveal-submission-image" href={getImageUrl(currentSumbission.imageId)} target="_blank" rel="noopener noreferrer">
+        <a
+          id="vp-reveal-submission-image"
+          href={getImageUrl(currentSumbission.imageId)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <img
             className="object-contain w-full rounded"
             style={{
@@ -37,9 +42,13 @@ function ViewPartyReveal({ party, partyStatus }: { party: PartyResponse; partySt
             <span className="text-slate-500">{currentSumbission.description}</span>
           </p>
         </div>
-        <div id="vp-reveal-submission-rating" className="flex flex-row justify-center text-slate-500 text-xl items-center space-x-2">
+        <div
+          id="vp-reveal-submission-rating"
+          className="flex flex-row justify-center text-slate-500 text-xl items-center space-x-2"
+        >
           <span className="border border-slate-500 px-4 py-2 flex items-center space-x-2">
-            <PartyPosition position={partyStatus.sequence.length - partyStatus.current.position - 1} />
+            <PartyPosition position={getRanking(partyStatus.votes.map((vote) => vote.rating), partyStatus.votes.filter((vote) =>
+              vote.submissionId == currentSumbission.id)[0].rating)} />
           </span>
           <div className="border border-slate-500 rounded px-4 py-2 flex items-center">
             <span>Ø {avgRatingTwoDecimals(votes)}</span>

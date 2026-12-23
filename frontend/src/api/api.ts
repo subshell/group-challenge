@@ -15,7 +15,9 @@ import {
   GCWebSocketEvent,
   PartyReaction,
   PaginationPartiesResponse,
-  ConfigResponse, PartySubmissionEditFormData,
+  ConfigResponse,
+  PartySubmissionEditFormData,
+  MottoResponse,
 } from './api-models';
 import { PartyFormData } from '../party/PartyForm';
 import { useSession } from '../user/session';
@@ -101,7 +103,7 @@ const useUpdateQueryDataFromEvents = ({
         queryClient.setQueryData(queryKey, e.data);
       }
     },
-    [queryClient, queryKeyJSON, refetch]
+    [queryClient, queryKeyJSON, refetch],
   );
   useWebSocket({ queryKey, onEvent, matchesQueryKeyFn });
 };
@@ -120,7 +122,7 @@ export const useReactions = (partyId: string, onIncomingReaction: (reaction: str
         onIncomingReaction(reaction);
       }
     },
-    [queryKeyJSON, onIncomingReaction]
+    [queryKeyJSON, onIncomingReaction],
   );
   useWebSocket({ queryKey, onEvent, matchesQueryKeyFn });
 };
@@ -179,6 +181,12 @@ export const useConfig = () => {
   const [session] = useSession();
 
   return useQuery({ queryKey: ['config'], queryFn: () => config({ sessionToken: session?.token! }) });
+};
+
+export const useMottos = () => {
+  const [session] = useSession();
+
+  return useQuery({ queryKey: ['mottos'], queryFn: () => mottoHistory({ sessionToken: session?.token! }) });
 };
 
 export async function config({ sessionToken }: { sessionToken: string }): Promise<ConfigResponse> {
@@ -341,11 +349,11 @@ export async function deleteSubmission({
 }
 
 export async function editSubmission({
-                                         partyId,
-                                         submissionId,
-                                         sessionToken,
-                                         submission
-                                       }: {
+  partyId,
+  submissionId,
+  sessionToken,
+  submission,
+}: {
   partyId: string;
   submissionId: string;
   sessionToken: string;
@@ -450,4 +458,13 @@ export async function addSubmission({
       'X-AuthToken': sessionToken,
     },
   });
+}
+
+export async function mottoHistory({ sessionToken }: { sessionToken: string }): Promise<MottoResponse[]> {
+  return fetch(`${API_URLS.API}/parties/mottos`, {
+    method: 'GET',
+    headers: {
+      'X-AuthToken': sessionToken,
+    },
+  }).then((res) => res.json());
 }

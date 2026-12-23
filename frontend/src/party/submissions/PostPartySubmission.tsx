@@ -68,13 +68,20 @@ function PostPartySubmission({ party, afterUpload }: { party: PartyResponse; aft
         <div>
           <div className="flex items-center justify-center bg-grey-lighter">
             <label
-              className={`w-64 flex-col items-center px-4 py-6 bg-white rounded-lg shadow-lg tracking-wide border border-gray-300 dark:border-slate-900 cursor-pointer hover:bg-blue-500 hover:text-white ${
-                hasPreview() ? 'hidden' : 'flex'
-              } dark:bg-slate-900 dark:hover:bg-blue-800`}
-            >
-              <FaUpload size={26} />
-              <span className="mt-2 text-base leading-normal uppercase">Select a file</span>
-              <span className="font-light">max {(appConfig?.maxUploadSize ?? 0) >> 20}MB</span>
+              className={`bg-white rounded-lg shadow-lg tracking-wide border border-gray-300 dark:border-slate-900 cursor-pointer hover:bg-blue-500 dark:hover:bg-blue-200 hover:text-white dark:hover:text-slate-900 dark:bg-slate-900  ${
+                hasPreview() ? 'w-96 mb-6 relative' : 'flex w-64 flex-col items-center px-4 pt-6'
+              }`}>
+              <div
+                className={`${hasPreview() ? 'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-100/50 p-4 rounded-lg' : ''}`}>
+                <FaUpload size={26} />
+              </div>
+              <div className={`flex w-64 flex-col items-center px-4 pb-6 ${hasPreview() ? 'hidden' : ''}`}>
+                <span className="mt-2 text-base leading-normal uppercase">Select a file</span>
+                <span className="font-light">max {(appConfig?.maxUploadSize ?? 0) >> 20}MB</span>
+              </div>
+              <div className="w-96 rounded-lg" hidden={!hasPreview()}>
+                <img className="rounded w-full cursor-pointer" src={imgPrevSrc} alt="preview" />
+              </div>
               <input
                 className="hidden"
                 type="file"
@@ -83,13 +90,16 @@ function PostPartySubmission({ party, afterUpload }: { party: PartyResponse; aft
               />
               {fileTooLarge && <span className="font-bold">File too large!</span>}
             </label>
-            <div className="w-96 p-6 rounded-lg" hidden={!hasPreview()}>
-              <img className="rounded w-full mb-6" src={imgPrevSrc} alt="preview" />
-            </div>
           </div>
         </div>
         <Input label="Image Title" name="name" type="text" optional={true} props={form.register('name')} />
-        <Input label="Image Description" name="description" type="text" optional={true} props={form.register('description')} />
+        <Input
+          label="Image Description"
+          name="description"
+          type="text"
+          optional={true}
+          props={form.register('description')}
+        />
         <input
           className="bg-blue-500 hover:opacity-75 text-white font-bold py-2 px-4 rounded disabled:opacity-50 cursor-pointer"
           value="Submit"

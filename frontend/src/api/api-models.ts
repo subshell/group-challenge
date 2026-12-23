@@ -106,3 +106,9 @@ export interface GCWebSocketEvent {
   operation: 'add' | 'delete' | 'update' | 'live';
   data: PartyStatusResponse | PartyResponse | PartyReaction;
 }
+
+export interface MottoResponse {
+  name: string;
+  endDate: string;
+  partyId: string;
+}

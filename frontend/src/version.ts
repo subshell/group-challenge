@@ -10,6 +10,14 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    name: '0.17.0',
+    changes: [
+      { description: 'Submissions with the same average rating now get the same ranking', type: 'feature' },
+      { description: 'The selected file of an unsubmitted submission can now be changed', type: 'feature' },
+      { description: 'Added the "Motto history", a view to display and search in all previous party names', type: 'feature' },
+    ],
+  },
+  {
     name: '0.16.0',
     changes: [
       { description: 'Own submissions are editable', type: 'feature' },
@@ -18,9 +26,7 @@ export const CHANGES: Change[] = [
   },
   {
     name: '0.15.1',
-    changes: [
-      { description: 'Fixed initial image display in gallery', type: 'fix' },
-    ],
+    changes: [{ description: 'Fixed initial image display in gallery', type: 'fix' }],
   },
   {
     name: '0.15.0',

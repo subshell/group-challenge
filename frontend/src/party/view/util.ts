@@ -50,3 +50,7 @@ export const usePreloadNextImage = (party: PartyResponse, partyStatus: PartyStat
     preloadImage(nextImageURL);
   }, [nextSubmissionImageId]);
 };
+
+export const getRanking = (allRatings: number[], currentRating: number) => {
+  return allRatings.filter((rating, index, array) => rating > currentRating && array.indexOf(rating) === index).length;
+};
