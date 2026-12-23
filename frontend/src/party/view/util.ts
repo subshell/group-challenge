@@ -54,3 +54,8 @@ export const usePreloadNextImage = (party: PartyResponse, partyStatus: PartyStat
 export const getRanking = (allRatings: number[], currentRating: number) => {
   return allRatings.filter((rating, index, array) => rating > currentRating && array.indexOf(rating) === index).length;
 };
+
+export const getSubmissionRanking = (allVotes: Vote[][], currentVotes: Vote[]) => {
+  const allRatings = allVotes.map((votes) => Number(avgRatingTwoDecimals(votes)));
+  return getRanking(allRatings, Number(avgRatingTwoDecimals(currentVotes)));
+};

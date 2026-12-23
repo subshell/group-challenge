@@ -6,7 +6,7 @@ import { Gallery, Item } from 'react-photoswipe-gallery';
 import { PartySubmissionResponse } from '../../api/api-models';
 import { getImageUrl, getThumbnailUrl } from '../../api/api';
 import PartyPosition from './rewards/PartyPosition';
-import { avgRatingTwoDecimals, getRanking, totalRating } from './util';
+import { avgRatingTwoDecimals, getSubmissionRanking, totalRating } from './util';
 import PhotoSwipe from 'photoswipe';
 
 interface ImageDimensions {
@@ -62,10 +62,7 @@ function SubmissionGallery({ submissions }: { submissions: PartySubmissionRespon
               key={submission.id}
             >
               <PartyPosition
-                position={getRanking(
-                  submissions.map((sub) => totalRating(sub.votes)),
-                  totalRating(submission.votes),
-                )}
+                position={getSubmissionRanking(submissions.map((sub) => sub.votes), submission.votes)}
               />
               <Item
                 original={getImageUrl(submission.imageId)}
