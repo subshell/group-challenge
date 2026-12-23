@@ -68,9 +68,9 @@ function PostPartySubmission({ party, afterUpload }: { party: PartyResponse; aft
         <div>
           <div className="flex items-center justify-center bg-grey-lighter">
             <label
-              className={`bg-white rounded-lg shadow-lg tracking-wide border border-gray-300 dark:border-slate-900 cursor-pointer hover:bg-blue-500 hover:text-white dark:hover:bg-blue-800 ${
+              className={`bg-white rounded-lg shadow-lg tracking-wide border border-gray-300 dark:border-slate-900 cursor-pointer hover:bg-blue-500 dark:hover:bg-blue-200 hover:text-white dark:hover:text-slate-900 dark:bg-slate-900  ${
                 hasPreview() ? 'w-96 mb-6 relative' : 'flex w-64 flex-col items-center px-4 pt-6'
-              } `}>
+              }`}>
               <div
                 className={`${hasPreview() ? 'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-100/50 p-4 rounded-lg' : ''}`}>
                 <FaUpload size={26} />
