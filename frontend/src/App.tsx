@@ -15,7 +15,7 @@ const ViewParty = lazy(() => import('./party/view/ViewParty'));
 const EditParty = lazy(() => import('./party/edit/EditParty'));
 const OwnSubmissions = lazy(() => import('./party/submissions/OwnSubmissions'));
 const EditProfile = lazy(() => import('./user/EditProfile'));
-const MottoHistory = lazy(() => import('./mottos/Mottos'));
+const MottoHistory = lazy(() => import('./mottos/MottoHistory'));
 const Home = lazy(() => import('./home/Home'));
 
 const WithUser: FC = () => {

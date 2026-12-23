@@ -47,9 +47,6 @@ function ViewPartyReveal({ party, partyStatus }: { party: PartyResponse; partySt
           className="flex flex-row justify-center text-slate-500 text-xl items-center space-x-2"
         >
           <span className="border border-slate-500 px-4 py-2 flex items-center space-x-2">
-            {/* Aktuell: Anzahl Submissions - Aktuelle Position - 1 , Sortierung von niedrigem zum höchsten vote */}
-            {/*Beispiel: 12 insgesamt, aktuell Platz 2 --> 12 - 10 - 1 = 1 (silber) */}
-            {/* Soll: Rank nehmen und nicht position in Liste */}
             <PartyPosition position={getRanking(partyStatus.votes.map((vote) => vote.rating), partyStatus.votes.filter((vote) =>
               vote.submissionId == currentSumbission.id)[0].rating)} />
           </span>

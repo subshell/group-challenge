@@ -2,7 +2,7 @@ import { useMottos } from '../api/api';
 import { Link } from 'react-router-dom';
 import { ChangeEvent, useState } from 'react';
 
-function Mottos() {
+function MottoHistory() {
   const { data: mottoHistory, isLoading, error } = useMottos();
   const [searchItem, setSearchItem] = useState('');
 
@@ -46,4 +46,4 @@ function Mottos() {
   );
 }
 
-export default Mottos;
+export default MottoHistory;

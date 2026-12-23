@@ -2,7 +2,7 @@ import { FunctionComponent } from 'react';
 import { PartyResponse } from '../../api/api-models';
 import { PartyTimeline } from './PartyTimeline';
 import { Link } from 'react-router-dom';
-import { FaHistory, FaUserGraduate } from 'react-icons/fa';
+import { FaHistory } from 'react-icons/fa';
 
 export const PartyTimelines: FunctionComponent<{ parties: PartyResponse[] }> = ({ parties }) => {
   const yearsSet = new Set(parties.map((party) => new Date(party.endDate).getFullYear()));

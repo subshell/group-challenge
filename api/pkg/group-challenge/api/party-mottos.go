@@ -28,11 +28,11 @@ func mottosHandler(c *gin.Context) {
 
 	response := []MottoResponse{}
 	for _, party := range parties {
-		title := MottoResponse{}
-		title.Name = party.Name
-		title.EndDate = party.EndDate
-		title.Id = party.ID
-		response = append(response, title)
+		motto := MottoResponse{}
+		motto.Name = party.Name
+		motto.EndDate = party.EndDate
+		motto.Id = party.ID
+		response = append(response, motto)
 	}
 
 	c.JSON(200, response)
