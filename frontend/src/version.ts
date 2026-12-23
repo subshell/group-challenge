@@ -10,6 +10,12 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    name: '0.17.1',
+    changes: [
+      { description: 'Fix the display of the ranking', type: 'fix' },
+    ],
+  },
+  {
     name: '0.17.0',
     changes: [
       { description: 'Submissions with the same average rating now get the same ranking', type: 'feature' },
